@@ -1,0 +1,2 @@
+-keep class com.example.dahuacheckin.** { *; }
+-keep class de.robv.android.xposed.** { *; }

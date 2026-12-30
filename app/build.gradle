@@ -1,0 +1,39 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.example.dahuacheckin'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.example.dahuacheckin'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    applicationVariants.configureEach { variant ->
+        variant.outputs.configureEach { output ->
+            output.outputFileName = "dahua-lsposed-autoqd-${variant.buildType.name}.apk"
+        }
+    }
+}
+
+dependencies {
+    // 仅编译期依赖，运行时由 LSPosed / Xposed 框架提供
+    compileOnly 'de.robv.android.xposed:api:82'
+}
